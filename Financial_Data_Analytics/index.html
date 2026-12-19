@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Data Analytics System | Python &amp; NumPy</title>
+  <meta name="description" content="Financial analytics dashboard where every number is calculated by Python and NumPy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Cpath d='M5 22l7-8 5 5 10-11' stroke='%2337c5b0' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#overview">Financial Data Analytics</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#overview">Overview</a><a href="#technology">Technology</a><a href="#numpy">NumPy</a>
+    <a href="#dashboard">Dashboard</a><a href="#charts">Charts</a><a href="#explorer">Dataset</a>
+    <a href="#code">Python code</a><a href="#insights">Insights</a>
+  </nav>
+</header>
+
+<main>
+  <section id="overview" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Every figure here is calculated by Python and NumPy.</h1>
+        <p class="lead">This system loads a financial dataset, cleans it, and measures returns, risk and correlation. The page asks a Python API for the results and draws them as charts.</p>
+        <p class="badge-row"><span class="badge">Python backend</span><span class="badge">NumPy calculations</span><span class="badge warn" id="dataKind">Sample data</span></p>
+        <dl class="stats" id="heroStats" aria-live="polite"></dl>
+      </div>
+      <div class="tape" id="tape" aria-label="Total return by asset"></div>
+    </div>
+  </section>
+
+  <div id="status" class="wrap status" role="status">Running Python analysis…</div>
+
+  <section id="technology" class="wrap">
+    <h2>Technology</h2>
+    <p class="sub">What each tool does in this project.</p>
+    <div class="grid tech">
+      <article><h3>Python</h3><p>Loads the CSV, cleans it, calculates metrics and serves the results through a serverless API.</p></article>
+      <article><h3>NumPy</h3><p>Runs all the maths: means, spreads, returns, percentiles and correlations. It is the only external Python library.</p></article>
+      <article><h3>Jupyter Notebook</h3><p>Walks through the analysis step by step using the same modules as the API.</p></article>
+      <article><h3>HTML</h3><p>Gives the page its structure: sections, tables and the chart containers.</p></article>
+      <article><h3>CSS</h3><p>Handles layout, theme and the responsive behaviour on phones and tablets.</p></article>
+      <article><h3>JavaScript</h3><p>Fetches the API result, draws the SVG charts and powers table search and sorting. It does no financial maths.</p></article>
+    </div>
+  </section>
+
+  <section id="numpy" class="wrap">
+    <h2>NumPy functions</h2>
+    <p class="sub" id="numpySub">Each example below was run by the API just now.</p>
+    <div class="grid fn" id="fnGrid"></div>
+  </section>
+
+  <section id="dashboard" class="wrap">
+    <h2>Analytics dashboard</h2>
+    <div class="tabs" id="tabsDash" role="tablist" aria-label="Choose an asset"></div>
+    <div class="grid kpis" id="kpis"></div>
+    <h3 class="mini">Closing price percentiles</h3>
+    <div class="grid pct" id="pcts"></div>
+    <h3 class="mini">Data cleaning report</h3>
+    <div class="grid pct" id="cleaning"></div>
+  </section>
+
+  <section id="charts" class="wrap">
+    <h2>Charts</h2>
+    <div class="tabs" id="tabsChart" role="tablist" aria-label="Choose an asset"></div>
+    <div class="grid charts">
+      <figure class="wide"><figcaption>Price trend, all assets (first day = 100)</figcaption><div id="cPrice"></div><div class="legend" id="legend"></div></figure>
+      <figure><figcaption id="capReturns">Daily returns (%)</figcaption><div id="cReturns"></div></figure>
+      <figure><figcaption id="capDist">Distribution of daily returns</figcaption><div id="cDist"></div></figure>
+      <figure><figcaption>Total return by asset (%)</figcaption><div id="cTotal"></div></figure>
+      <figure><figcaption>Risk: daily volatility (%)</figcaption><div id="cRisk"></div></figure>
+      <figure class="wide"><figcaption>Correlation of daily returns</figcaption><div id="cCorr" class="scroll"></div></figure>
+    </div>
+  </section>
+
+  <section id="explorer" class="wrap">
+    <h2>Dataset explorer</h2>
+    <p class="sub">Cleaned data after Python processing.</p>
+    <div class="controls">
+      <label>Search <input id="q" type="search" placeholder="Ticker, name or date"></label>
+      <label>Asset <select id="assetFilter"><option value="">All assets</option></select></label>
+      <span id="rowCount" class="count"></span>
+    </div>
+    <div class="scroll table-box"><table id="tbl">
+      <thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody>
+    </table></div>
+    <div class="pager"><button id="prev">Previous</button><span id="pageInfo"></span><button id="next">Next</button></div>
+  </section>
+
+  <section id="code" class="wrap">
+    <h2>Python code</h2>
+    <p class="sub">Real source from the project's <code>src</code> folder.</p>
+    <div class="tabs" id="fileTabs" role="tablist" aria-label="Choose a file"></div>
+    <div class="code-layout">
+      <pre class="code"><code id="codeView"></code></pre>
+      <aside><h3 class="mini">Functions in this file</h3><ul id="fnList"></ul></aside>
+    </div>
+  </section>
+
+  <section id="insights" class="wrap">
+    <h2>Insights and conclusion</h2>
+    <ul class="insights" id="insightList"></ul>
+    <p class="note" id="conclusion"></p>
+  </section>
+</main>
+
+<footer><div class="wrap">Sample dataset of fictional companies. Not live market data and not investment advice.</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
